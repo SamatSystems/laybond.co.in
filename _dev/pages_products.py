@@ -1,13 +1,13 @@
 from layout import *
 
 
-def product_page(path, title, desc, hero_title, hero_lead, eyebrow, hero_img, body, product_name):
+def product_page(path, title, desc, hero_title, hero_lead, eyebrow, hero_img, body, product_name, cta_args=None):
     html = head(title, desc, path)
     html += header(path)
     html += page_hero(hero_title, hero_lead, [("Products", None), (product_name, None)], hero_img, product_name, eyebrow)
     html += product_strip(path)
     html += body
-    html += cta(product=product_name.replace(" ", "+").replace("&amp;", "%26"))
+    html += cta(product=product_name.replace(" ", "+").replace("&amp;", "%26"), **(cta_args or {}))
     html += related(path)
     html += footer()
     return html
@@ -239,6 +239,169 @@ def scrubbers():
         "FRP and dual-laminate acid gas scrubbers, ducting, stacks and dampers. 1,500–70,000 cfm, up to 99.9% particulate removal and 98% soluble gas removal.",
         "Scrubbing systems", "Fume scrubbers, corrosive-gas ducting, stacks, dampers and exhaust fans that keep your plant and your people safe.",
         "Air pollution control", "assets/images/hero/scrubber-hero.jpg", body, "Scrubbing Systems")
+
+
+def h2s():
+    path = "h2s-removal-scrubber.html"
+    gases = ["Natural gas", "Landfill gas (LFG)", "Biogas (RNG)", "Acid gas (CO₂)", "Syngas", "Hydrogen gas", "Offshore gas", "Amine off-gas", "FWS gas", "Wastewater gas", "Blended gas"]
+    advantages = [
+      ("100% corrosion &amp; acid resistance", "Specialised chemical-resistant resin liners eliminate rust, pitting and acid attack from wet H₂S gas and caustic scrubbing solutions."),
+      ("Superior longevity", "Outlasts coated carbon-steel vessels by decades, without frequent recoating, patching or internal lining replacement."),
+      ("Lightweight &amp; easy to install", "Up to 70% lighter than equivalent steel vessels, cutting transport, crane and foundation costs on site."),
+      ("Zero thermal &amp; electrical conductivity", "Insulates biological or chemical processes from ambient temperature swings and eliminates grounding hazards."),
+      ("Seamless, leak-proof construction", "Filament-wound for uniform wall thickness and high hoop strength, with no weld seams where leaks typically start."),
+      ("Custom engineered for your process", "Nozzles, manways, media support grids, mist eliminators and sight glasses tailored to your flow rate and pressure drop."),
+    ]
+    adv_html = "".join(f'<div class="reveal reveal-d{i % 3}"><h3>{t}</h3><p class="mb-0">{d}</p></div>' for i, (t, d) in enumerate(advantages))
+    specs = [
+      ("Material of construction", "High-grade vinyl ester / isophthalic resin with E-glass reinforcement"),
+      ("Operating pressure", "Atmospheric up to 10 bar (customisable)"),
+      ("Operating temperature", "Up to 90 °C (depending on resin system)"),
+      ("Vessel orientation", "Vertical / horizontal scrubbing towers"),
+      ("Media compatibility", "Activated carbon, iron sponge, biological media, caustic scrubbing"),
+      ("Accessories", "FRP gratings, demister pads, manholes, level indicators, nozzles"),
+    ]
+    body = f"""<section class="section section--white">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Overview</span>
+        <h2>Removes highly toxic, corrosive H2S gas</h2>
+        <p class="lead">Laybond H₂S Removal FRP Vessels are custom-engineered to house biological, chemical or activated-carbon scrubbing media safely and efficiently.</p>
+        <p class="mb-0">Manufactured using premium-grade vinyl ester resins and high-strength glass-fibre reinforcement, these vessels deliver outstanding chemical resistance, structural integrity and a maintenance-free service life.</p>
+      </div>
+      <div class="reveal reveal-d1">{media("assets/images/products/h2s-vessels.jpg", "FRP H₂S removal vessels", "media--tall")}</div>
+    </div>
+  </div>
+</section>
+<section class="section section--darker">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">The challenge</span>
+        <h2>Engineered for the harshest corrosive environments</h2>
+      </div>
+      <div class="reveal reveal-d1">
+        <p class="mb-0">Hydrogen sulphide (H₂S) is a highly toxic and corrosive gas commonly found in biogas plants, wastewater treatment facilities, oil and gas refineries and chemical processing units. When exposed to moisture, H₂S forms sulphuric acid, rapidly degrading standard carbon-steel and even stainless-steel tanks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Why FRP</span><h2>Key advantages of Laybond H2S removal vessels</h2></div>
+    <div class="grid grid-3">{adv_html}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="split">
+      <div class="reveal reveal-d1">{media("assets/images/products/h2s-install.jpg", "H₂S scrubber vessel being installed", "media--tall")}</div>
+      <div class="reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>System description</h2>
+        <p>The raw biogas is compressed using a blower and then cooled in a heat exchanger to condense and remove part of the moisture (H₂O).</p>
+        <p>The cooled gas is then directed to the H₂S scrubber, a packed-bed type, for removal of hydrogen sulphide (H₂S).</p>
+        <h4 class="mt-2">Gas streams treated</h4>
+        {chips(gases)}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Specifications</span><h2>Technical specifications</h2></div>
+    <div class="reveal">{chem_table(specs)}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Applications</span>
+        <h2>Common applications</h2>
+        {checks(["Biogas &amp; Bio-CNG (CBG) upgrading plants", "Municipal &amp; industrial wastewater treatment (ETP/STP)", "Landfill gas recovery systems", "Petrochemical &amp; refinery gas sweetening", "Pulp, paper &amp; chemical manufacturing units"])}
+      </div>
+      <div class="reveal reveal-d1">
+        <span class="eyebrow">Our services</span>
+        <h2>End to end, in-house</h2>
+        {chips(["Design", "Engineering", "Testing", "Supply", "Installation"])}
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    return product_page(path, "H2S Removal Scrubber | FRP Biogas Scrubbing Vessels – Laybond",
+        "FRP H2S removal scrubber vessels for biogas, Bio-CNG, landfill gas and wastewater plants. Vinyl ester construction, up to 10 bar and 90 °C, custom engineered.",
+        "H2S removal scrubber", "Custom-engineered FRP vessels that safely remove highly toxic, corrosive hydrogen sulphide from biogas and process gas streams.",
+        "Gas treatment", "assets/images/hero/h2s-hero.jpg", body, "H2S Removal Scrubber")
+
+
+def air_receivers():
+    path = "air-receivers.html"
+    benefits = [
+      ("Improved system stability", "Reduces pressure fluctuations and ensures a steady air supply."),
+      ("Increased energy efficiency", "Reduces compressor cycling, lowering energy consumption and extending compressor lifespan."),
+      ("Enhanced air quality", "Allows moisture and condensate to settle, improving air purity before distribution."),
+      ("Reduced wear on compressors", "Minimises short cycling and decreases mechanical stress on the compressor."),
+      ("Better demand management", "Helps accommodate peak air-usage periods without straining the system."),
+    ]
+    ben_html = "".join(f'<div class="reveal reveal-d{i % 3}"><h3>{t}</h3><p class="mb-0">{d}</p></div>' for i, (t, d) in enumerate(benefits))
+    body = f"""<section class="section section--white">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Overview</span>
+        <h2>A better compressed air system</h2>
+        <p class="lead">Laybond Compressed Air Receivers store and stabilise the supply of pressurised air, managing fluctuations in demand, reducing energy consumption and improving overall system efficiency.</p>
+        <p>They ensure a steady, reliable air supply, prevent pressure drops and optimise compressor performance in industrial applications. A properly sized and maintained receiver improves reliability and extends the life of your equipment while keeping air pressure consistent for your processes.</p>
+        <p class="mb-0">Available in <strong>painted, galvanised and Vitroflex</strong> finishes, for standard conditions, corrosion-prone areas or demanding applications that need extra durability. Easy to integrate and built for long-term reliability.</p>
+      </div>
+      <div class="reveal reveal-d1">{media("assets/images/products/air-receivers.jpg", "Vertical compressed air receivers", "media--tall")}</div>
+    </div>
+  </div>
+</section>
+<section class="section section--darker">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>How does a compressed air receiver work?</h2>
+      </div>
+      <div class="reveal reveal-d1">
+        <p class="mb-0">A compressed air receiver acts as a buffer between the air compressor and the distribution system. It stores compressed air, balancing supply and demand by compensating for fluctuations in air usage. This reduces strain on the compressor, minimises cycling and provides a stable pressure level for downstream equipment. Receivers also let condensate and moisture settle, improving air quality before distribution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Benefits</span><h2>Benefits of using compressed air receivers</h2></div>
+    <div class="grid grid-3">{ben_html}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Specifications</span><h2>Built to match your capacity, pressure &amp; connection requirements</h2></div>
+    <dl class="spec-list reveal">
+      <div><dt>Capacity</dt><dd>0.3 m³ – 150 m³</dd></div>
+      <div><dt>Working pressure</dt><dd>0.8 MPa – 4.0 MPa</dd></div>
+      <div><dt>Material</dt><dd>SA-516M Gr.70 · SA-240M 304/316 (S30408, S31603)</dd></div>
+      <div><dt>Orientation</dt><dd>Vertical / horizontal</dd></div>
+      <div><dt>Connections</dt><dd>Flange / thread / custom-made connections</dd></div>
+      <div><dt>Design codes</dt><dd>GB, ASME, PED, NB, MOM, DOSH, JIS, KOSHA, AS, CRN, EAC, IBR, etc., subject to project requirements</dd></div>
+      <div><dt>Gas / medium</dt><dd>Compressed air / nitrogen / oxygen / other industrial gases</dd></div>
+      <div><dt>Surface treatment</dt><dd>Sandblasting / primer / topcoat / custom anti-corrosion system; pickling / passivation / degreasing / wire-drawing / polishing</dd></div>
+    </dl>
+    <div class="media reveal mt-2" data-label="Air receivers ready for dispatch" style="aspect-ratio:19/5"><img src="assets/images/products/air-receivers-transport.jpg" alt="Air receivers loaded for dispatch" loading="lazy" decoding="async" onerror="this.remove()"></div>
+  </div>
+</section>
+"""
+    return product_page(path, "Compressed Air Receivers | Vertical & Horizontal Air Tanks – Laybond",
+        "Compressed air receivers from 0.3 to 150 m³ and 0.8 to 4.0 MPa in carbon and stainless steel, built to ASME, PED, IBR and other codes. Painted, galvanised or Vitroflex finish.",
+        "Compressed air receivers", "Store and stabilise your compressed air supply: steadier pressure, lower energy use and longer compressor life.",
+        "Compressed air systems", "assets/images/hero/air-receivers-hero.jpg", body, "Air Receivers",
+        cta_args={"title": "Get in touch", "text": "Tell us your required capacity, working pressure, connections and design code. Our engineers will size the right receiver and send you a detailed quote."})
 
 
 def pipes():

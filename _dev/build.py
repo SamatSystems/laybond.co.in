@@ -5,7 +5,7 @@ OUT = sys.argv[1]
 pages = {
  "index.html": M.home, "about.html": M.about, "industries.html": M.industries, "gallery.html": M.gallery,
  "contact.html": M.contact, "warranty.html": M.warranty, "404.html": M.not_found, "thank-you.html": M.thank_you,
- "chemical-handling-systems.html": P.acid, "frp-tanks.html": P.tanks, "fume-extraction.html": P.scrubbers,
+ "chemical-handling-systems.html": P.acid, "frp-tanks.html": P.tanks, "fume-extraction.html": P.scrubbers, "h2s-removal-scrubber.html": P.h2s, "air-receivers.html": P.air_receivers,
  "pipe-fittings.html": P.pipes, "corrosion-proof-linings.html": P.linings, "steel-fabrications.html": P.fabrication,
  "technical.html": P.technical,
 }

@@ -36,6 +36,8 @@ I = {
  # Product icons
  "acid": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg>',
  "tank": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5"/><path d="M5 11.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>',
+ "h2s": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V7a5 3 0 0 1 10 0v14"/><path d="M5 21h14M10 3V1.5M14 3V1.5"/><circle cx="10.5" cy="12" r="1"/><circle cx="13.5" cy="15.5" r="1"/><circle cx="11" cy="18" r=".6"/></svg>',
+ "air": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="15" rx="6"/><path d="M8 20v2M16 20v2M12 5V2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M12 12.5l1.2-1.2"/></svg>',
  "scrub": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22V8h8v14M10 8V2h4v6M5 22h14"/><path d="M15 4c1.5-1 3-1 4 0M17 6.5c1.2-.8 2.4-.8 3.5 0"/></svg>',
  "pipe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h9a3 3 0 0 1 3 3v11M2 14h5a1 1 0 0 1 1 1v7"/><path d="M2 6v10M12 22h8M14 22v-2M8 22v-2"/></svg>',
  "lining": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M3 9h4M17 15h4"/></svg>',
@@ -71,6 +73,8 @@ PRODUCTS = [
   ("chemical-handling-systems.html", "Acid Handling Systems", "Complete chemical storage & dosing systems, 1–300 m³", "acid", "acid-handling"),
   ("frp-tanks.html", "Tanks & Vessels", "FRP storage tanks for corrosive & caustic chemicals", "tank", "frp-tanks"),
   ("fume-extraction.html", "Scrubbing Systems", "Fume scrubbers, ducts, stacks & exhaust systems", "scrub", "scrubbers"),
+  ("h2s-removal-scrubber.html", "H2S Removal Scrubber", "FRP vessels for biogas, landfill & wastewater gas", "h2s", "h2s-scrubber"),
+  ("air-receivers.html", "Air Receivers", "Compressed air receivers, 0.3–150 m³ up to 4.0 MPa", "air", "air-receivers"),
   ("pipe-fittings.html", "Pipe & Fittings", "FRP pipe 25–1500 mm with a full fittings range", "pipe", "pipe-fittings"),
   ("corrosion-proof-linings.html", "Corrosion-Proof Linings", "FRP linings for steel & concrete structures", "lining", "linings"),
   ("steel-fabrications.html", "Fabrication & Others", "MS / SS tanks, agitators, motor guards & structures", "fab", "fabrication"),
