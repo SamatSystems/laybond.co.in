@@ -64,26 +64,59 @@ def listdir(ftp):
     return out
 
 
-def download_tree(ftp, local):
+class Session:
+    """FTP connection that reconnects and retries when the host stalls."""
+    def __init__(self, tries=4):
+        self.tries, self.ftp = tries, None
+
+    def run(self, fn):
+        for attempt in range(1, self.tries + 1):
+            try:
+                if self.ftp is None:
+                    self.ftp = connect()
+                return fn(self.ftp)
+            except (OSError, EOFError, ftplib.error_temp, ftplib.error_reply) as e:
+                try:
+                    self.ftp.close()
+                except Exception:
+                    pass
+                self.ftp = None
+                if attempt == self.tries:
+                    raise
+                print(f"  connection problem ({e.__class__.__name__}), retrying in {5 * attempt}s...")
+                time.sleep(5 * attempt)
+
+    def quit(self):
+        if self.ftp:
+            try:
+                self.ftp.quit()
+            except Exception:
+                pass
+
+
+def download_tree(s, remote, local):
     os.makedirs(local, exist_ok=True)
     count = 0
-    for name, d in listdir(ftp):
+    entries = s.run(lambda f: (f.cwd("/" + remote), listdir(f))[1])
+    for name, d in entries:
+        rpath = f"{remote}/{name}" if remote else name
         if d:
-            ftp.cwd(name)
-            count += download_tree(ftp, os.path.join(local, name))
-            ftp.cwd("..")
+            count += download_tree(s, rpath, os.path.join(local, name))
         else:
-            with open(os.path.join(local, name), "wb") as f:
-                ftp.retrbinary("RETR " + name, f.write)
+            target = os.path.join(local, name)
+            def get(f, rpath=rpath, target=target):
+                with open(target, "wb") as out:
+                    f.retrbinary("RETR /" + rpath, out.write)
+            s.run(get)
             count += 1
     return count
 
 
 def backup():
     dest = os.path.join(BACKUPS, time.strftime("live-%Y%m%d-%H%M%S"))
-    ftp = connect()
-    n = download_tree(ftp, dest)
-    ftp.quit()
+    s = Session()
+    n = download_tree(s, "", dest)
+    s.quit()
     print(f"backed up {n} files to {dest}")
     return dest
 
