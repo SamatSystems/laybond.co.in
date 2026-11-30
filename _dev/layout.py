@@ -98,7 +98,7 @@ def head(title, desc, path, og_image="assets/images/hero/home-hero.jpg"):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
-<meta name="theme-color" content="#1565c0">
+<meta name="theme-color" content="#0072bc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Laybond Pipings &amp; Equipments">
 <meta property="og:title" content="{title}">
@@ -110,7 +110,7 @@ def head(title, desc, path, og_image="assets/images/hero/home-hero.jpg"):
 <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v={ver('assets/css/style.css')}">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Organization","name":"Laybond Pipings & Equipments","alternateName":"Laybond","url":"{SITE}/","logo":"{SITE}/assets/images/logo/Laybond2.png","foundingDate":"1994","slogan":"Mission Against Corrosion","email":"{EMAIL1}","telephone":"{PHONE1_RAW}","address":{{"@type":"PostalAddress","streetAddress":"14-B, SIPCOT Industrial Complex","addressLocality":"Pudukkottai","postalCode":"622002","addressRegion":"Tamil Nadu","addressCountry":"IN"}},"contactPoint":[{{"@type":"ContactPoint","telephone":"{PHONE1_RAW}","contactType":"sales","areaServed":"IN"}}]}}
@@ -131,7 +131,7 @@ def header(path, solid=False):
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header{' is-solid' if solid else ''}">
   <div class="container header-inner">
-    <a class="logo" href="index.html" aria-label="Laybond – home"><img src="assets/images/logo/laybond-logo-color@2x.png" alt="Laybond Composite Engineering" width="240" height="62"></a>
+    <a class="logo" href="index.html" aria-label="Laybond – home"><img src="assets/images/logo/laybond-logo-color@2x.png" alt="Laybond Composite Engineering" width="316" height="62"></a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html"{cur('index.html')}>Home</a>
       <div class="nav-drop{' is-current' if in_products else ''}">
@@ -149,7 +149,7 @@ def header(path, solid=False):
       </div>
     </nav>
     <div class="header-cta">
-      <a class="btn btn--primary" href="contact.html">Get a Quote</a>
+      <a class="header-call" href="tel:{PHONE1_RAW}" aria-label="Call {PHONE1}" title="Call {PHONE1}"><span class="header-call-icon">{I['phone']}</span><span class="header-call-text"><small>Call us</small>{PHONE1}</span></a>
       <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -184,10 +184,9 @@ def footer(extra_scripts=""):
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="assets/images/logo/Laybond2.png" alt="Laybond" width="240" height="62" loading="lazy">
-        <p class="footer-tag">Mission Against <span>Corrosion</span></p>
-        <p>FRP &amp; dual-laminate thermoplastic tanks, piping, scrubbers and linings, designed and built in Tamil Nadu since 1994.</p>
-        <span class="iso-badge">{I['award']} ISO 9001 Certified</span>
+        <img src="assets/images/logo/Laybond2.png" alt="Laybond" width="316" height="62" loading="lazy">
+        <p>Over three decades of composite engineering: designing, fabricating and installing corrosion-resistant equipment for process industries like Coca-Cola, Diageo, Unilever, Apollo Tyres, Nippon Paints, Aditya Birla, TNEB, BHEL, NTPC, Vedanta, NCC, Penna Cements, Suzuki&hellip;</p>
+        <a class="btn btn--primary footer-more" href="index.html#products">Know More</a>
       </div>
       <div>
         <h4>Products</h4>
@@ -206,6 +205,7 @@ def footer(extra_scripts=""):
       </div>
       <div>
         <h4>Head Office</h4>
+        <p class="footer-company">Laybond Pipings &amp; Equipments</p>
         <ul class="footer-contact">
           <li>{I['pin']}<address>{ADDRESS_HTML}</address></li>
           <li>{I['phone']}<span><a href="tel:{PHONE1_RAW}">{PHONE1}</a></span></li>

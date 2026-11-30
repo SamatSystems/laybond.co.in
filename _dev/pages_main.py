@@ -143,7 +143,7 @@ def home():
         <span class="eyebrow">About Laybond</span>
         <h2>From one technician to a full-scale FRP works</h2>
         <p class="lead">Laybond began in 1994 in a rented shed in Ambattur, Chennai, with one FRP technician and a commitment to quality.</p>
-        <p>Today we operate from an 8,000 sq ft manufacturing facility on more than an acre at SIPCOT Industrial Complex, Pudukkottai, allotted by the Government of Tamil Nadu. Our team of 50+ people serves industries across India, and we train local youth in FRP fabrication skills.</p>
+        <p>Today we operate from an 8,000 sq ft manufacturing facility on more than an acre at SIPCOT Industrial Complex, Pudukkottai, allotted by the Government of Tamil Nadu. Our team of 20+ people serves industries across India, and we train local youth in FRP fabrication skills.</p>
         {checks(["ISO 9001 certified quality system", "Designed to BS 4994, ASTM D-3299 / D-4097 &amp; ASME RTP-1", "Factory-built tanks up to 50 m³; larger tanks built on site", "Installation, commissioning, maintenance &amp; emergency service"])}
         <a class="btn btn--dark" href="about.html">More about us {I['arrow']}</a>
       </div>
@@ -194,7 +194,7 @@ def about():
       ("1994", "Laybond is born", "Victor starts Laybond Pipings &amp; Equipments with a single FRP technician, building tanks in a rented shed in Ambattur Industrial Area, Chennai."),
       ("2003", "First dedicated facility", "We move to a new 3,200 sq ft facility in Ambattur SIDCO Industrial Estate, Chennai."),
       ("2009", "SIPCOT Pudukkottai", "We relocate to a site at SIPCOT Industrial Complex, Pudukkottai, allotted by the Government of Tamil Nadu: 8,000 sq ft of manufacturing space on more than an acre."),
-      ("Today", "50+ people, pan-India projects", "A growing team serving power, process and manufacturing industries, and training local youth in FRP skills."),
+      ("Today", "20+ people, pan-India projects", "A growing team serving power, process and manufacturing industries, and training local youth in FRP skills."),
     ]
     tl_html = "".join(f'<div class="timeline-item reveal"><div class="timeline-year">{y}</div><h3>{t}</h3><p>{d}</p></div>' for y, t, d in tl)
     ind = "".join(f'<div class="industry reveal">{I[ic]}<span>{t}</span></div>' for ic, t, _ in INDUSTRIES[:10])
@@ -229,7 +229,7 @@ def about():
         <p class="lead">From a single technician in a rented shed to a government-allotted manufacturing campus.</p>
         <div class="stats mt-2" style="grid-template-columns:1fr 1fr">
           <div class="stat"><strong data-count="8000">8,000</strong><span>sq ft manufacturing</span></div>
-          <div class="stat"><strong>50<small>+</small></strong><span>skilled people</span></div>
+          <div class="stat"><strong>20<small>+</small></strong><span>skilled people</span></div>
         </div>
       </div>
       <div class="timeline">{tl_html}</div>
