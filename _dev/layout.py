@@ -106,7 +106,7 @@ def head(title, desc, path, og_image="assets/images/hero/home-hero.jpg"):
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}/{og_image}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/images/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/images/logo/favicon.svg?v={ver('assets/images/logo/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,7 +131,7 @@ def header(path, solid=False):
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header{' is-solid' if solid else ''}">
   <div class="container header-inner">
-    <a class="logo" href="index.html" aria-label="Laybond – home"><img src="assets/images/logo/laybond-logo-color@2x.png" alt="Laybond Composite Engineering" width="316" height="62"></a>
+    <a class="logo" href="index.html" aria-label="Laybond – home"><img src="assets/images/logo/laybond-logo-color@2x.png?v={ver('assets/images/logo/laybond-logo-color@2x.png')}" alt="Laybond Composite Engineering" width="316" height="62"></a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html"{cur('index.html')}>Home</a>
       <div class="nav-drop{' is-current' if in_products else ''}">
@@ -184,7 +184,7 @@ def footer(extra_scripts=""):
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="assets/images/logo/Laybond2.png" alt="Laybond" width="316" height="62" loading="lazy">
+        <img src="assets/images/logo/Laybond2.png?v={ver('assets/images/logo/Laybond2.png')}" alt="Laybond" width="316" height="62" loading="lazy">
         <p>Over three decades of composite engineering: designing, fabricating and installing corrosion-resistant equipment for process industries like Coca-Cola, Diageo, Unilever, Apollo Tyres, Nippon Paints, Aditya Birla, TNEB, BHEL, NTPC, Vedanta, NCC, Penna Cements, Suzuki&hellip;</p>
         <a class="btn btn--primary footer-more" href="index.html#products">Know More</a>
       </div>
