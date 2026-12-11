@@ -121,7 +121,7 @@
         '<div class="media" data-label="' + esc(it.title) + '">' +
         (thumb ? '<img src="' + esc(thumb) + '" alt="' + esc(it.title) + '" loading="lazy">' : "") + "</div>" +
         (isVideo ? '<span class="g-play">' + icons.play + "</span>" : "") +
-        '<span class="g-cap"><small>' + esc(it.categoryLabel || it.category) + "</small>" + esc(it.title) + "</span></button>";
+        '<span class="g-cap">' + esc(it.title) + "</span></button>";
     }).join("");
     $$(".media img", grid).forEach(function (img) {
       img.addEventListener("error", function () { img.remove(); });

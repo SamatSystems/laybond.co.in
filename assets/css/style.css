@@ -1132,7 +1132,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 .nav-drop > button svg { flex: none; }
 @media (max-width: 960px) { .header-call { order: -1; } .header-call-icon { width: 42px; height: 42px; } }
 
-/* Client logo band (home): two rows scrolling in opposite directions */
+/* Client logo band (home): one row scrolling right to left */
 .clients-band { padding: clamp(36px, 5vw, 56px) 0; background: #f4f8fc; border-block: 1px solid #e1e9f2; }
 .clients-title { text-align: center; margin: 0 0 clamp(18px, 3vw, 28px); }
 .clients-title .eyebrow { justify-content: center; }
@@ -1153,3 +1153,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 /* Column that stays pinned while its neighbour scrolls; only when columns sit side by side */
 @media (min-width: 900px) { .split-sticky { position: sticky; top: 120px; } }
+
+/* Trial: higher-contrast photo on the home banner only */
+.page-index .hero-media img, .page-index .hero-media video { filter: contrast(1.3) saturate(1.2) brightness(.97); }

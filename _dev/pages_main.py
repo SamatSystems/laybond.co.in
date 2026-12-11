@@ -49,14 +49,12 @@ def home():
       ("wrench", "Easily Repaired", "Repairs, modifications and additional fittings can be carried out on site."),
     ]
     feat_html = "".join(f"""<div class="feature reveal reveal-d{i % 3}"><div class="feature-icon">{I[ic]}</div><h3>{t}</h3><p>{d}</p></div>""" for i, (ic, t, d) in enumerate(feats))
-    ind = "".join(f'<div class="industry reveal">{I[ic]}<span>{t}</span></div>' for ic, t, _ in INDUSTRIES[:8])
-    # Client logos live in assets/img/clients/<slug>.webp; two rows scroll in opposite directions.
-    rows = [CLIENTS[0::2], CLIENTS[1::2]]
+    # Client logos live in assets/img/clients/<slug>.webp; one row scrolls continuously.
     def logo_row(items, rev):
         cells = "".join(f'<li><img src="assets/img/clients/{slug}.webp" alt="{name}" title="{name}" loading="lazy" decoding="async"></li>' for slug, name in items)
         dupe = cells.replace('<li>', '<li aria-hidden="true">')  # second copy only for the seamless loop
         return f'<div class="logo-marquee{" logo-marquee--rev" if rev else ""}"><ul class="logo-track" style="--n:{len(items)}">{cells}{dupe}</ul></div>'
-    mq = logo_row(rows[0], False) + logo_row(rows[1], True)
+    mq = logo_row(CLIENTS, False)
     html = head("Laybond | FRP Tanks, Piping, Scrubbers & Acid Handling Systems – Tamil Nadu",
                 "Laybond Pipings & Equipments designs and builds FRP and dual-laminate thermoplastic tanks, acid handling systems, fume scrubbers, pipes and corrosion-proof linings. ISO 9001, since 1994.", path)
     html += header(path)
@@ -74,13 +72,6 @@ def home():
       <a class="btn btn--primary" href="contact.html">Request a Quote {I['arrow']}</a>
       <a class="btn btn--ghost" href="#products">Explore Products</a>
     </div>
-  </div>
-  <div class="hero-seal" role="img" aria-label="ISO 9001 certified, established 1994, SIPCOT Pudukkottai, Tamil Nadu">
-    <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true">
-      <defs><path id="sealPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
-      <text><textPath href="#sealPath" textLength="498" lengthAdjust="spacing">ISO 9001 CERTIFIED &#8226; SINCE 1994 &#8226; SIPCOT &#183; TAMIL NADU &#8226;</textPath></text>
-    </svg>
-    <div class="seal-core">{I['award']}<strong><span data-since="1994">{YEARS}</span>+</strong><small>Years</small></div>
   </div>
   <span class="scroll-cue">Scroll</span>
 </section>
@@ -176,17 +167,6 @@ def home():
 <section class="section">
   <div class="container">
     <div class="split" style="align-items:end;margin-bottom:clamp(36px,5vw,56px)">
-      <div class="reveal"><span class="eyebrow">Industries we serve</span><h2>Trusted across process industries</h2></div>
-      <p class="lead reveal reveal-d1">Coca-Cola has relied on Laybond FRP piping for over 23 years. Our equipment is also running at power stations, refineries and chemical plants across India.</p>
-    </div>
-    <div class="grid grid-4">{ind}</div>
-    <p class="mt-2"><a class="card-link" href="industries.html">See all industries &amp; applications {I['arrow']}</a></p>
-  </div>
-</section>
-
-<section class="section section--white">
-  <div class="container">
-    <div class="split" style="align-items:end;margin-bottom:clamp(36px,5vw,56px)">
       <div class="reveal"><span class="eyebrow">Projects</span><h2>Recent work</h2></div>
       <div class="reveal reveal-d1" style="justify-self:start"><a class="btn btn--outline" href="gallery.html">View full gallery {I['arrow']}</a></div>
     </div>
@@ -219,7 +199,6 @@ def about():
       ("Today", "20+ people, pan-India projects", "A growing team serving power, process and manufacturing industries, and training local youth in FRP skills."),
     ]
     tl_html = "".join(f'<div class="timeline-item reveal"><div class="timeline-year">{y}</div><h3>{t}</h3><p>{d}</p></div>' for y, t, d in tl)
-    ind = "".join(f'<div class="industry reveal">{I[ic]}<span>{t}</span></div>' for ic, t, _ in INDUSTRIES[:10])
     html = head("About Laybond | FRP Manufacturer Since 1994 – SIPCOT Pudukkottai",
                 "Founded in 1994, Laybond Pipings & Equipments manufactures FRP and dual-laminate tanks, piping and scrubbers from its ISO 9001 facility at SIPCOT, Pudukkottai.", path)
     html += header(path)
@@ -273,8 +252,7 @@ def about():
   <div class="container">
     <div class="section-head"><span class="eyebrow">Projects, consultants &amp; clients</span><h2>Who we work with</h2>
       <p class="lead">Our equipment is at work in power stations, refineries, food &amp; beverage plants, automotive, petrochemical, pharmaceutical, textile, oil &amp; gas, leather &amp; tannery and metal refining operations.</p></div>
-    <div class="grid grid-4">{ind}</div>
-    <div class="clients-wall mt-3 reveal"><img src="assets/img/clients/all-clients.webp" srcset="assets/img/clients/all-clients-1200.webp 1200w, assets/img/clients/all-clients.webp 1919w" sizes="(max-width: 640px) calc(100vw - 40px), 1200px" width="1919" height="922" alt="Laybond clients include Coca-Cola, BHEL, NTPC, Hindustan Unilever, Maruti Suzuki, Vedanta, Thermax, Bosch, Henkel, Lanxess, Nippon Paint, Apollo Tyres, Chettinad Cement and others" loading="lazy" onerror="this.parentNode.remove()"></div>
+    <div class="clients-wall reveal"><img src="assets/img/clients/all-clients.webp" srcset="assets/img/clients/all-clients-1200.webp 1200w, assets/img/clients/all-clients.webp 1919w" sizes="(max-width: 640px) calc(100vw - 40px), 1200px" width="1919" height="922" alt="Laybond clients include Coca-Cola, BHEL, NTPC, Hindustan Unilever, Maruti Suzuki, Vedanta, Thermax, Bosch, Henkel, Lanxess, Nippon Paint, Apollo Tyres, Chettinad Cement and others" loading="lazy" onerror="this.parentNode.remove()"></div>
   </div>
 </section>
 {cta("Let's build something that lasts", "Talk to our engineering team about your next tank, scrubber, piping or lining project.")}

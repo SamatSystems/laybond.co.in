@@ -138,7 +138,6 @@ def header(path, solid=False):
         <button type="button" aria-expanded="false" aria-haspopup="true">Products {I['chev']}</button>
         <div class="mega">{mega}</div>
       </div>
-      <a href="industries.html"{cur('industries.html')}>Industries</a>
       <a href="technical.html"{cur('technical.html')}>Technical</a>
       <a href="gallery.html"{cur('gallery.html')}>Gallery</a>
       <a href="about.html"{cur('about.html')}>About</a>
@@ -196,7 +195,6 @@ def footer(extra_scripts=""):
         <h4>Company</h4>
         <ul>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="industries.html">Industries</a></li>
           <li><a href="technical.html">Technical &amp; Downloads</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="warranty.html">Warranty</a></li>
