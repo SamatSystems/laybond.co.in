@@ -205,7 +205,6 @@ def footer(extra_scripts=""):
       </div>
       <div>
         <h4>Head Office</h4>
-        <p class="footer-company">Laybond Pipings &amp; Equipments</p>
         <ul class="footer-contact">
           <li>{I['pin']}<address>{ADDRESS_HTML}</address></li>
           <li>{I['phone']}<span><a href="tel:{PHONE1_RAW}">{PHONE1}</a></span></li>

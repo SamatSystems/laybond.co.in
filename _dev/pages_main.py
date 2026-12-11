@@ -2,6 +2,22 @@ from layout import *
 import datetime as _dt
 YEARS = _dt.date.today().year - 1994  # fallback; main.js recalculates in the browser
 
+CLIENTS = [
+  ("coca-cola", "Coca-Cola"), ("bhel", "BHEL"), ("ntpc", "NTPC"), ("hindustan-unilever", "Hindustan Unilever"),
+  ("maruti-suzuki", "Maruti Suzuki"), ("vedanta", "Vedanta"), ("thermax", "Thermax"), ("bosch", "Bosch"),
+  ("tneb", "Tamil Nadu Electricity Board"), ("aditya-birla", "Aditya Birla Group"), ("godrej", "Godrej"), ("henkel", "Henkel"),
+  ("diageo-india", "Diageo India"), ("reckitt-benckiser", "Reckitt Benckiser"), ("lanxess", "Lanxess"), ("apollo-tyres", "Apollo Tyres"),
+  ("tvs-tyres", "TVS Tyres"), ("nippon-paint", "Nippon Paint"), ("lt-power", "L&amp;T Power"), ("sembcorp", "Sembcorp"),
+  ("tractebel-engie", "Tractebel Engie"), ("ion-exchange", "Ion Exchange"), ("sanmar", "Sanmar"), ("ramco-cement", "Ramco Cement"),
+  ("chettinad-cement", "Chettinad Cement"), ("penna-cement", "Penna Cement"), ("kribhco", "KRIBHCO"), ("parrys", "Parrys"),
+  ("punj-lloyd", "Punj Lloyd"), ("dodsal", "Dodsal"), ("isgec", "ISGEC"), ("bgr-energy", "BGR Energy"),
+  ("ncc", "NCC"), ("thirumalai-chemicals", "Thirumalai Chemicals"), ("kothari", "Kothari Sugars &amp; Chemicals"), ("shasun", "Shasun"),
+  ("actavis", "Actavis"), ("malladi", "Malladi Drugs &amp; Pharmaceuticals"), ("tagros", "Tagros"), ("sarvo", "Sarvo"),
+  ("doshion", "Doshion"), ("wte", "WTE Infra"), ("ems", "EMS"), ("njs", "NJS"),
+  ("eicl", "EICL"), ("empee", "Empee"), ("thiru-arooran", "Thiru Arooran Sugars"), ("tco", "TCO"),
+  ("avant-garde", "Avant-Garde Systems &amp; Controls"),
+]
+
 INDUSTRIES = [
   ("bolt", "Power Stations", "DM plant acid/alkali storage, cooling-water treatment, scrubbers"),
   ("oil", "Refineries & Oil and Gas", "Chemical storage, underground fuel piping, linings"),
@@ -34,8 +50,13 @@ def home():
     ]
     feat_html = "".join(f"""<div class="feature reveal reveal-d{i % 3}"><div class="feature-icon">{I[ic]}</div><h3>{t}</h3><p>{d}</p></div>""" for i, (ic, t, d) in enumerate(feats))
     ind = "".join(f'<div class="industry reveal">{I[ic]}<span>{t}</span></div>' for ic, t, _ in INDUSTRIES[:8])
-    marquee_items = ["FRP Tanks", "Acid Handling", "Fume Scrubbers", "FRP Piping", "Dual Laminate", "Tank Linings", "Agitators", "Motor Guards", "Ducting &amp; Stacks", "Steel Fabrication"]
-    mq = "".join(f"<span>{x}</span>" for x in marquee_items * 2)
+    # Client logos live in assets/img/clients/<slug>.webp; two rows scroll in opposite directions.
+    rows = [CLIENTS[0::2], CLIENTS[1::2]]
+    def logo_row(items, rev):
+        cells = "".join(f'<li><img src="assets/img/clients/{slug}.webp" alt="{name}" title="{name}" loading="lazy" decoding="async"></li>' for slug, name in items)
+        dupe = cells.replace('<li>', '<li aria-hidden="true">')  # second copy only for the seamless loop
+        return f'<div class="logo-marquee{" logo-marquee--rev" if rev else ""}"><ul class="logo-track" style="--n:{len(items)}">{cells}{dupe}</ul></div>'
+    mq = logo_row(rows[0], False) + logo_row(rows[1], True)
     html = head("Laybond | FRP Tanks, Piping, Scrubbers & Acid Handling Systems – Tamil Nadu",
                 "Laybond Pipings & Equipments designs and builds FRP and dual-laminate thermoplastic tanks, acid handling systems, fume scrubbers, pipes and corrosion-proof linings. ISO 9001, since 1994.", path)
     html += header(path)
@@ -114,8 +135,9 @@ def home():
   </div>
 </section>
 
-<section class="section section--dark" style="padding:36px 0">
-  <div class="marquee" aria-hidden="true"><div class="marquee-track">{mq}</div></div>
+<section class="section clients-band" aria-labelledby="clients-title">
+  <div class="container"><p class="clients-title" id="clients-title"><span class="eyebrow">Trusted by industry leaders</span></p></div>
+  {mq}
 </section>
 
 <section class="section section--darker">
@@ -252,7 +274,7 @@ def about():
     <div class="section-head"><span class="eyebrow">Projects, consultants &amp; clients</span><h2>Who we work with</h2>
       <p class="lead">Our equipment is at work in power stations, refineries, food &amp; beverage plants, automotive, petrochemical, pharmaceutical, textile, oil &amp; gas, leather &amp; tannery and metal refining operations.</p></div>
     <div class="grid grid-4">{ind}</div>
-    <div class="clients-wall mt-3 reveal"><img src="assets/images/clients/laybond-clients.jpg" alt="Laybond clients include Lanxess, NCC, JSW, Vedanta, Nalco, TVS Tyres, Nippon Paint, Punj Lloyd, Chettinad Cement, Tagros and others" loading="lazy" onerror="this.parentNode.remove()"></div>
+    <div class="clients-wall mt-3 reveal"><img src="assets/img/clients/all-clients.webp" srcset="assets/img/clients/all-clients-1200.webp 1200w, assets/img/clients/all-clients.webp 1919w" sizes="(max-width: 640px) calc(100vw - 40px), 1200px" width="1919" height="922" alt="Laybond clients include Coca-Cola, BHEL, NTPC, Hindustan Unilever, Maruti Suzuki, Vedanta, Thermax, Bosch, Henkel, Lanxess, Nippon Paint, Apollo Tyres, Chettinad Cement and others" loading="lazy" onerror="this.parentNode.remove()"></div>
   </div>
 </section>
 {cta("Let's build something that lasts", "Talk to our engineering team about your next tank, scrubber, piping or lining project.")}
