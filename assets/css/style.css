@@ -1150,3 +1150,6 @@ html, body { max-width: 100%; overflow-x: clip; }
   .logo-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: auto; padding: 0 20px; row-gap: 24px; }
   .logo-track li[aria-hidden] { display: none; }
 }
+
+/* Column that stays pinned while its neighbour scrolls; only when columns sit side by side */
+@media (min-width: 900px) { .split-sticky { position: sticky; top: 120px; } }

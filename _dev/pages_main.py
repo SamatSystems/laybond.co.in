@@ -245,7 +245,7 @@ def about():
 <section class="section section--darker">
   <div class="container">
     <div class="split" style="align-items:start">
-      <div class="reveal" style="position:sticky;top:120px">
+      <div class="reveal split-sticky">
         <span class="eyebrow">Our journey</span>
         <h2>How it happened</h2>
         <p class="lead">From a single technician in a rented shed to a government-allotted manufacturing campus.</p>
